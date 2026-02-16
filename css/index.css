@@ -1,0 +1,638 @@
+/*-------------TIPOGRAFÍAS-------------*/
+@import url('https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap');
+/*-------------TIPOGRAFÍAS-------------*/
+
+
+
+
+/*-------------ROOT-------------*/
+:root {
+    --color-text: #1f1f1f;
+    --color-light: #f3f3f3; 
+    --color-main: ;
+
+/* Fuentes */
+    --font-family: "Hedvig Letters Serif", serif;
+    --font-text: "Instrument Sans", sans-serif;
+
+/* Sizes */
+    --max-width: 60.25rem;
+    --max-width-xl: 90rem;
+}
+/*-------------ROOT-------------*/
+
+
+
+
+/*-------------RESET CSS-------------*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth; /*--Para hacer que cuando vayamos a una sección en concreto de la web, ejemplo zona prices/volver al inicio de la página, no se haga de forma brusca sinó suave--*/
+}
+
+img {
+    max-width: 100%;
+    width: 100%;
+}
+/*-------------RESET CSS-------------*/
+
+
+
+
+/*-------------COMPONENTES-------------*/ /* Clases reutilizables */
+/* Botón */
+.btn {
+    padding: .625rem 2rem;
+    border-radius: 2.375rem;
+    background-color: var(--color-text);
+    color: rgb(255, 255, 255);
+    font-family: var(--font-text);
+    font-weight: 300;
+    display: flex;
+    gap: .625rem;
+    justify-content: center;
+    align-items: center;
+
+     & span {
+        font-size: 1rem;
+        margin-bottom: -2px;
+     }
+
+    @media (max-width: 720px) {
+        width: 100%;
+    }
+}
+
+/* Títulos */
+h1, .h1 { /* Se añade h1 y .h1 para cuando querramos que un texto tenga características de h1, y así con el resto (h2, h3, etc...) */
+    font: 400 clamp(3rem, 5vw, 4rem) var(--font-family); /*Con la propiedad font nos ahorramos poner por separado el weight, size y font*/
+    color: var(--color-text);
+}
+
+h2, .h2 {
+    font: 400 clamp(1.5rem, 5vw, 2rem) var(--font-family);
+    color: var(--color-text);
+}
+
+h3, .h3 {
+    font: 400 clamp(1.1875rem, 5vw, 1.5rem) var(--font-family);
+    color: var(--color-text);
+}
+
+h4, .h4 {
+    font: 500 clamp(1.0625rem, 5vw, 1.1875rem) var(--font-text);
+    color: var(--color-text);
+}
+
+p, .p, label { 
+    font: 400 .9375rem var(--font-text);
+    color: var(var(--color-text)); 
+}
+
+a, .link, li {
+    font: 500 .9375rem var(--font-text);
+    text-decoration: none;
+}
+
+.section {
+    padding: clamp(2rem, 5vw, 4rem) 1rem;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    gap: 4rem;
+    display: flex;
+    flex-flow: row wrap;
+}
+
+input, select {
+    padding: 1rem 1.1875rem;
+    border-radius: 6.25rem;
+    border: none;
+    background-color: var(--color-light);
+    color: var(--color-text);
+    width: 100%;
+}
+/*-------------COMPONENTES-------------*/
+
+
+
+
+
+/*-------------BANNER-------------*/
+.hero-banner {
+    background-image: /*--Cuando queremos poner efecto a imagen, como un degradado ,opacidad, etc. En este caso aplicamos opacidad con gradiantes--*/ linear-gradient(rgba(31, 31, 31, 0.5), rgba(31, 31, 31, 0.5)), url(../Media/img/Home-banner.webp); 
+    background-size: cover; 
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 90vh;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: .625rem, 0;
+    max-width: var(--max-width-xl);
+    margin: 0 auto;
+}
+
+.hero-banner h4, .hero-banner h1 {
+    color: var(--color-light);
+}
+
+.hero-banner .btn {
+    background-color: var(--color-light);
+    color: var(--color-text);
+}
+
+.hero-banner__block {
+    width: 100%;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+    padding: .625rem ;
+    align-items: start;
+}
+
+/*--HERO BANNER SMALL--*/ 
+
+.hero-banner--small {
+    background-size: cover; 
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 40vh;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: .625rem, 0;
+    max-width: var(--max-width-xl);
+    margin: 0 auto;
+
+        &.services-banner {
+        background-image: /*--Cuando queremos poner efecto a imagen, como un degradado ,opacidad, etc. En este caso aplicamos opacidad con gradiantes--*/ linear-gradient(rgba(31, 31, 31, 0.5), rgba(31, 31, 31, 0.5)), url(../Media/img/Services-banner.webp);    
+        }
+
+        &.about-banner {
+        background-image: /*--Cuando queremos poner efecto a imagen, como un degradado ,opacidad, etc. En este caso aplicamos opacidad con gradiantes--*/ linear-gradient(rgba(31, 31, 31, 0.5), rgba(31, 31, 31, 0.5)), url(../Media/img/About-banner.webp);  
+        }
+
+        &.news-banner {
+        background-image: /*--Cuando queremos poner efecto a imagen, como un degradado ,opacidad, etc. En este caso aplicamos opacidad con gradiantes--*/ linear-gradient(rgba(31, 31, 31, 0.5), rgba(31, 31, 31, 0.5)), url(../Media/img/News-banner.webp);  
+        }
+
+        &.contact-banner  {
+        background-image: /*--Cuando queremos poner efecto a imagen, como un degradado ,opacidad, etc. En este caso aplicamos opacidad con gradiantes--*/ linear-gradient(rgba(31, 31, 31, 0.5), rgba(31, 31, 31, 0.5)), url(../Media/img/Contact-banner.webp); 
+        }
+
+}
+
+.hero-banner--small h1 {
+    color: var(--color-light);
+}
+
+.hero-banner--small .btn {
+    background-color: var(--color-light);
+    color: var(--color-text);
+}
+
+.hero-banner--small__block {
+    width: 100%;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+    padding: .625rem ;
+    align-items: center;
+    justify-content: center;
+}
+
+/*-------------BANNER-------------*/
+
+
+
+
+
+/*-------------HEADER-------------*/
+
+.header {
+    max-width: var(--max-width-xl);
+    margin: 0 auto;
+    padding: clamp(1rem, 5vw, 2rem);
+    display: flex;
+    justify-content: space-between;
+}
+
+.header__logo {
+    max-width: 5.75rem;
+}
+
+.header__menu ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+
+    @media (max-width: 720px) {
+        display: none;
+    }
+}
+
+.burgermenu {
+     display: none;
+
+     @media (max-width: 720px) {
+        display:block;
+    }
+
+} 
+
+
+.header__link a {
+    color: var(--color-text);
+    
+}
+
+/*-------------HEADER-------------*/
+
+
+
+
+/*-------------HERO TEXT 1-------------*/
+.hero-text {
+
+}
+
+.hero-text__block {
+    gap: 4rem;
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center; /*Segundo eje vertical de forma predeterminada está en stretch, así que pongo center para que no estén arriba sinó que se centren*/
+
+}
+
+.hero-text__image {
+    flex: 1 1 18.75rem; /*Se pone para que elementos varios se repartan el espacio entre ellos*/
+    
+    @media (max-width: 720px) {
+        order: 0;
+    }
+}
+
+.hero-text__content {
+    flex: 1 1 18.75rem;
+    gap: 2rem;
+    display: flex;
+    flex-flow:column nowrap;
+    align-items: start;
+    
+    @media (max-width: 720px) {
+        order: 1;
+    }
+}
+
+.hero-text__titles {
+    gap: 1rem;
+    display: flex;
+    flex-flow:column nowrap;
+}
+/*-------------HERO TEXT 1-------------*/
+
+
+
+
+
+/*-------------HERO TEXT 2-------------*/
+.icon-cards {
+
+}
+
+.icon-cards__block {
+    display: flex;
+    flex-flow: row wrap;
+}
+
+.icons-cards__card {
+    flex: 1 1 7rem;
+    padding: 1rem;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+}
+
+.icons-cards__title {
+    display: flex;
+    gap: 1rem;
+}
+/*-------------HERO TEXT 2-------------*/
+
+
+/*-------------HERO TEXT 3-------------*/
+.hero-text_C {
+
+}
+
+.hero-text_C__block {
+    align-items: center;
+}
+
+.hero-text_C_content {
+    display: flex;
+    flex-flow: row wrap;
+    flex: 1 1 18.75rem;
+    gap: 2rem;
+}
+
+.hero-text_C__titles {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+}
+
+.hero-text__image_C {
+    display: flex;
+    flex-flow: row wrap;
+    flex: 1 1 18.75rem;
+    border-radius: 5px;
+}
+/*-------------HERO TEXT 3-------------*/
+
+
+
+
+/*-------------SERVICES-------------*/
+.hero-services {
+
+}
+
+.hero-services__block {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: start;
+}
+
+.hero-services__cards { /*La cambio de flex a grid*/
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  /*como poner 1f, 1f*/
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+.hero-services__card {
+    display: flex;
+    flex-flow: column nowrap;
+    flex: 1 1 18.75rem;
+    gap: 1rem;
+}
+
+.hero-services__card img {
+    border-radius: 5px;
+    max-height: 11.125rem;
+    object-fit: cover;  /*Cuando hemos cambiado el tamaño de la imagen pero se aplasta, para que no se modifique*/
+}
+
+.blackcard {
+    background-image: var(--color-text);
+    opacity: 50;
+}
+
+
+/*-------------PRICES-------------*/
+.hero-prices {
+
+}
+
+.hero-prices__block {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 1rem;
+}
+
+.hero-prices__title {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+    text-align: center;
+} 
+
+.hero-prices__card {
+    display: flex;
+    flex-flow: column nowrap;
+    padding: 2rem;
+    gap: 3rem;
+    flex: 1 1 18.75rem;
+    border-radius: 5px;
+    background-color: var(--color-light);
+
+    &.black {
+        background-color: var(--color-text);
+        color: var(--color-light);
+
+        & h3, .h1 {
+            color: var(--color-light);
+        }
+
+        & .btn {
+            background-color: var(--color-light);
+            color: var(--color-text);
+        }
+    }
+}
+
+.prices__list {
+    list-style: none;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: .625rem;
+}
+
+.prices__item {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 1.25rem;
+    align-items: center;
+
+    &.red span { /*Anidar etiquetas, para que sea más visual. Css anidado*/
+        color: #E26868;
+    }
+}
+
+/*-------------CONTACT-------------*/
+
+/*-------------CONTACT-------------*/
+
+.contact {
+
+}
+
+.contact__title {
+    gap: .875rem;
+    display: flex;
+    flex-flow: column nowrap;
+} 
+
+.contact__block {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 4rem;
+}
+
+.contact__map {
+    flex: 1 1 18.75rem;
+    filter: grayscale(200);
+    width: 100%;
+}
+
+.contact__content {
+    display: flex;
+    flex-flow: column nowrap;
+    flex: 1 1 18.75rem;
+    gap: 1rem;
+}
+
+.form--row {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: start;
+    gap: 1rem;
+}
+
+.acceptance {
+    flex-direction: row-reverse;
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 1rem;
+
+    & input {
+        width: auto;
+
+    }
+
+}
+
+form {
+    gap: 1rem;
+    display: flex;
+    flex-flow: column nowrap;
+}
+
+.boton__send__contact {
+    background-color: #4391F0;
+    color: var(--color-light);
+}
+
+
+/*-------------POSTS-------------*/
+.posts {
+    display: flex;
+}
+
+.posts__block {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 2rem;
+    margin: 0 auto;
+
+}
+
+.posts__titles {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.posts__cards {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    padding: 1rem 0rem;
+}
+
+.posts__card {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+
+        & img {
+            border-radius: 5px;
+        }
+
+        & a {
+            color: #1f1f1f;
+        }
+}
+/*-------------POSTS-------------*/
+
+
+
+/*-------------FOOTER-------------*/
+
+.footer {
+    gap: .625rem;
+    padding: .625rem;
+}
+
+.footer__container {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 2rem;
+    max-width: var(--max-width-xl);
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: var(--color-text);
+    border-radius: 5px;
+}
+
+
+.footer__top {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    padding: 2rem 0rem;
+
+        & img {
+            max-width: 8.2769rem;
+        }
+}
+
+.footer_social {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 1rem;
+}
+
+.footer__botom {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 1.6875rem;
+    padding: 1rem 0rem;
+    align-items: end;
+
+    & a {
+        color: var(--color-light);
+        font-weight: 100;
+        opacity: 0.8;
+    }
+}
+
+/*-------------FOOTER-------------*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
