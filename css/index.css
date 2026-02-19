@@ -2,6 +2,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap');
 /*-------------TIPOGRAFÍAS-------------*/
 
+/*-------------ANIMACIONES-------------*/
+
+/*-------------ANIMACIONES-------------*/
+
 
 
 
@@ -54,6 +58,7 @@ img {
     gap: .625rem;
     justify-content: center;
     align-items: center;
+    transition-delay: 300ms;
 
      & span {
         font-size: 1rem;
@@ -62,6 +67,10 @@ img {
 
     @media (max-width: 720px) {
         width: 100%;
+    }
+
+    &:hover {
+        background-color: #767676;
     }
 }
 
@@ -145,6 +154,11 @@ input, select {
 .hero-banner .btn {
     background-color: var(--color-light);
     color: var(--color-text);
+
+
+    &:hover {
+       opacity: 70%;
+    }
 }
 
 .hero-banner__block {
@@ -228,6 +242,10 @@ input, select {
     max-width: 5.75rem;
 }
 
+.current {
+    opacity: 100%;
+}
+
 .header__menu ul {
     list-style: none;
     display: flex;
@@ -236,6 +254,7 @@ input, select {
     @media (max-width: 720px) {
         display: none;
     }
+
 }
 
 .burgermenu {
@@ -250,6 +269,11 @@ input, select {
 
 .header__link a {
     color: var(--color-text);
+    opacity: 50%;
+
+    &.current {
+        opacity: 100%;
+    }
     
 }
 
@@ -437,6 +461,11 @@ input, select {
         & .btn {
             background-color: var(--color-light);
             color: var(--color-text);
+
+             &:hover {
+                opacity: 70%;
+            }
+}
         }
     }
 }
@@ -512,6 +541,10 @@ input, select {
 
 }
 
+select { 
+    outline: none;
+}
+
 form {
     gap: 1rem;
     display: flex;
@@ -521,6 +554,11 @@ form {
 .boton__send__contact {
     background-color: #4391F0;
     color: var(--color-light);
+    transition-delay: 300ms;
+
+    &:hover {
+        background-color: #6facf5;
+    }
 }
 
 
